@@ -49,7 +49,8 @@ namespace Hangfire.Harness
                         DashboardJobListLimit = 1000,
                         EnableHeavyMigrations = true,
                         InactiveStateExpirationTimeout = TimeSpan.FromDays(7),
-                        QueuePollInterval = TimeSpan.FromSeconds(1)
+                        QueuePollInterval = TimeSpan.FromSeconds(1),
+                        UseTransactionalAcknowledge = true
                     })
                     .WithJobExpirationTimeout(TimeSpan.FromHours(1));
 
