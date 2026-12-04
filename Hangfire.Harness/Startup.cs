@@ -45,7 +45,7 @@ namespace Hangfire.Harness
             {
                 GlobalConfiguration.Configuration
                     .UseSqlServerStorage(
-                        () => new Microsoft.Data.SqlClient.SqlConnection("HangfireStorage"),
+                        () => new Microsoft.Data.SqlClient.SqlConnection(ConfigurationManager.ConnectionStrings["HangfireStorage"].ConnectionString),
                         new SqlServerStorageOptions
                         {
                             DashboardJobListLimit = 1000,
