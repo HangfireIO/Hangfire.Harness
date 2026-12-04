@@ -44,13 +44,15 @@ namespace Hangfire.Harness
             else
             {
                 GlobalConfiguration.Configuration
-                    .UseSqlServerStorage("HangfireStorage", new SqlServerStorageOptions
-                    {
-                        DashboardJobListLimit = 1000,
-                        EnableHeavyMigrations = true,
-                        QueuePollInterval = TimeSpan.FromSeconds(1),
-                        UseConditionalAcknowledge = true
-                    })
+                    .UseSqlServerStorage(
+                        () => new Microsoft.Data.SqlClient.SqlConnection("HangfireStorage"),
+                        new SqlServerStorageOptions
+                        {
+                            DashboardJobListLimit = 1000,
+                            EnableHeavyMigrations = true,
+                            QueuePollInterval = TimeSpan.FromSeconds(1),
+                            UseConditionalAcknowledge = true
+                        })
                     .WithJobExpirationTimeout(TimeSpan.FromHours(1));
 
                 RecurringJob.AddOrUpdate<IHarnessV1>("IHarnessV1.Maintenance", x => x.Maintenance(), Cron.Daily(01, 00));
