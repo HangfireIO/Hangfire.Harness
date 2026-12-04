@@ -57,16 +57,9 @@ namespace Hangfire.Harness.Processing
             if (!(context.Connection is JobStorageConnection connection)) return;
 
             // Obtaining a recurring job identifier
-            var recurringJobId = context.GetJobParameter<string>("RecurringJobId", allowStale: true);
+            var recurringJobId = SerializationHelper.Deserialize<string>( 
+                context.Connection.GetJobParameter(context.BackgroundJob.Id, "RecurringJobId"));
             if (String.IsNullOrWhiteSpace(recurringJobId)) return;
-
-            if (context.Storage.HasFeature(JobStorageFeatures.Transaction.AcquireDistributedLock))
-            {
-                // Acquire a lock in newer storages to avoid race conditions
-                ((JobStorageTransaction)context.Transaction).AcquireDistributedLock(
-                    $"lock:recurring-job:{recurringJobId}",
-                    TimeSpan.FromSeconds(5));
-            }
 
             // Checking whether recurring job exists
             var recurringJob = connection.GetValueFromHash($"recurring-job:{recurringJobId}", "Job");

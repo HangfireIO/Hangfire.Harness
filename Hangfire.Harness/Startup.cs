@@ -24,7 +24,7 @@ namespace Hangfire.Harness
 
             GlobalConfiguration.Configuration
                 .UseIgnoredAssemblyVersionTypeResolver()
-                .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
+                .SetDataCompatibilityLevel(CompatibilityLevel.Version_170)
                 .UseRecommendedSerializerSettings()
                 .UseAutofacActivator(builder.Build())
                 .UseSimpleAssemblyNameTypeSerializer()
@@ -48,9 +48,8 @@ namespace Hangfire.Harness
                     {
                         DashboardJobListLimit = 1000,
                         EnableHeavyMigrations = true,
-                        InactiveStateExpirationTimeout = TimeSpan.FromDays(7),
                         QueuePollInterval = TimeSpan.FromSeconds(1),
-                        UseTransactionalAcknowledge = true
+                        UseConditionalAcknowledge = true
                     })
                     .WithJobExpirationTimeout(TimeSpan.FromHours(1));
 
