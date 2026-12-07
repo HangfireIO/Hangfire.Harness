@@ -73,8 +73,7 @@ namespace Hangfire.Harness
             app.UseHangfireAspNet(ConfigureHangfire);
             app.UseHangfireDashboard(String.Empty, new DashboardOptions
             {
-                Authorization = new IDashboardAuthorizationFilter[0],
-                IsReadOnlyFunc = _ => true
+                Authorization = new IDashboardAuthorizationFilter[0]
             });
         }
     }
