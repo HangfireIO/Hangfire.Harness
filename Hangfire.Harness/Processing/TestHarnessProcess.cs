@@ -44,13 +44,16 @@ namespace Hangfire.Harness.Processing
                 client.Enqueue<IHarnessV1>(x => x.Perform(0));
             }
 
-            if (_lastRecurringUpdate == null ||
-                Environment.TickCount > _lastRecurringUpdate.Value + RecurringJobUpdateInterval.TotalMilliseconds)
+            if (Environment.GetEnvironmentVariable("HANGFIRE_HARNESS_DISABLE_INFINITE") != "1")
             {
-                _lastRecurringUpdate = Environment.TickCount;
+                if (_lastRecurringUpdate == null ||
+                    Environment.TickCount > _lastRecurringUpdate.Value + RecurringJobUpdateInterval.TotalMilliseconds)
+                {
+                    _lastRecurringUpdate = Environment.TickCount;
 
-                RecurringJob.AddOrUpdate<IHarnessV1>("Infinite", x => x.Infinite(default), Cron.Never);
-                RecurringJob.TriggerJob("Infinite");
+                    RecurringJob.AddOrUpdate<IHarnessV1>("Infinite", x => x.Infinite(default), Cron.Never);
+                    RecurringJob.TriggerJob("Infinite");
+                }
             }
         }
     }
